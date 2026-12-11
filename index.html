@@ -1,18 +1,119 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <div class="wrap hero-in">
-    <p class="kicker">Sara Abbasi · AI &amp; Data Science Specialist · Trainer</p>
-    <h1 class="wordmark"><b>S</b>HECODES<b>AI</b></h1>
-    <p class="tag big">Don't just dream, <span>Code !t</span></p>
-    <p class="lead">AI and Data Science Specialist, trainer, and forecasting &amp; data analytics expert. I build machine learning projects from the ground up, explain AI trends in plain words, and share coding videos for anyone who wants to start.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <a class="btn" href="{{ '/roadmap/' | relative_url }}">ML Roadmap</a>
-      <a class="btn" href="{{ '/blog/' | relative_url }}">Read AI Trends</a>
-      <a class="btn" href="#publications">Publications</a>
-      <a class="btn" href="{{ site.instagram }}">Instagram</a>
+<section class="hero editorial-hero" aria-labelledby="home-title">
+  <div class="wrap editorial-intro">
+    <div>
+      <h1 id="home-title">I teach, research<br>and build <em>with AI.</em></h1>
+      <p class="lead">I’m a computer science lecturer in Islamabad. I build machine learning projects, share what I learn, and make coding easier to start.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">Explore projects</a>
+        <a class="btn" href="#about">About me</a>
+      </div>
+    </div>
+    <figure class="editorial-portrait hero-portrait-depth cartoon-portrait">
+      <div class="cartoon-stage" role="img" aria-label="3D-style cartoon of Sara Abbasi smiling and waving">
+        <div class="cartoon-frame" aria-hidden="true"></div>
+        <div class="cartoon-character" aria-hidden="true">
+          <img class="cartoon-pose cartoon-rest" src="/assets/img/sara-cartoon-smile.webp" alt="" width="631" height="623" fetchpriority="high">
+          <img class="cartoon-pose cartoon-blink" src="/assets/img/sara-cartoon-blink.webp" alt="" width="631" height="623">
+          <img class="cartoon-pose cartoon-wave-a" src="/assets/img/sara-cartoon-wave-a.webp" alt="" width="631" height="623">
+          <img class="cartoon-pose cartoon-wave-b" src="/assets/img/sara-cartoon-wave-b.webp" alt="" width="631" height="623">
+        </div>
+      </div>
+      <div class="portrait-audio" hidden>
+        <button class="btn portrait-play" type="button"><span aria-hidden="true">▶</span> Play introduction</button>
+        <audio id="portrait-introduction" preload="none" src="/assets/audio/sara-introduction.mp3"></audio>
+        <span class="portrait-audio-status" role="status"></span>
+      </div>
+    </figure>
+  </div>
+</section>
+<section class="band" id="about" aria-labelledby="about-title">
+  <div class="wrap editorial-about">
+    <div>
+      <p class="kicker">About</p>
+      <h2 id="about-title">From the classroom<br>to applied AI.</h2>
+      <p>I teach computer science at Beaconhouse International College and hold an MS in Computer Science. SheCodesAI is where I share the projects, practice exercises and explanations I wish I’d had when I was learning.</p>
+    </div>
+    <div class="work-explorer">
+      <div class="work-tabs" aria-label="Explore my work" hidden>
+        <button type="button" id="tab-research" aria-controls="work-research">Research</button>
+        <button type="button" id="tab-build" aria-controls="work-build">Build</button>
+        <button type="button" id="tab-teach" aria-controls="work-teach">Teach</button>
+      </div>
+      <div class="work-panel" id="work-research">
+        <h3>Research</h3>
+        <p>I study how wearable activity data can support mental-health research and how model reliability varies across groups.</p>
+        <a href="#publications">View publications</a>
+      </div>
+      <div class="work-panel" id="work-build">
+        <h3>Build</h3>
+        <p>Explore machine learning projects and practical automations, including a business FAQ chatbot and an n8n lead responder.</p>
+        <a href="#projects">Explore projects</a>
+      </div>
+      <div class="work-panel" id="work-teach">
+        <h3>Teach</h3>
+        <p>Follow a practical roadmap from Python to AI agents, or practise programming with short challenges in Code Quest.</p>
+        <a href="/roadmap/">Open the ML Roadmap</a>
+        <a href="/play/">Play Code Quest</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <h2 id="journey-title">My journey</h2>
+    <div class="journey-grid">
+      <article class="journey-card">
+        <img src="/assets/img/sara-conference.webp" alt="Sara Abbasi at Pakistan Water Week" width="1066" height="1599" loading="lazy">
+        <div class="journey-copy">
+          <p class="kicker">Teach</p>
+          <h3>Classrooms and workshops</h3>
+          <p>I teach computer science at Beaconhouse International College and led a hands-on workshop on building n8n agents at Fatima Jinnah Women University.</p>
+          <a href="#talks">See talks and workshops</a>
+        </div>
+      </article>
+      <article class="journey-card">
+        <div class="journey-art research-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="journey-copy">
+          <p class="kicker">Research</p>
+          <h3>Look past the average</h3>
+          <p>In WearCNN-Guard, I studied how overall coverage can hide reliability gaps across groups in wearable-sensor models.</p>
+          <a href="/demos/wearcnn-guard/">Try the research demo</a>
+          <a href="https://github.com/AbbasiSarah/wearcnn-guard">See the code</a>
+        </div>
+      </article>
+      <article class="journey-card">
+        <div class="journey-art workflow-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="journey-copy">
+          <p class="kicker">Build</p>
+          <h3>From enquiry to reply</h3>
+          <p>My n8n lead responder uses a business FAQ to draft replies, records leads, and prepares an alert when an enquiry needs attention.</p>
+          <a href="#lead-demo">Try the sample workflow</a>
+        </div>
+      </article>
+    </div>
+    <div class="lead-demo" id="lead-demo">
+      <div class="lead-demo-header">
+        <div><h3>AI Lead Responder</h3><p class="muted">Interactive simulation with sample data</p></div>
+        <button class="btn primary" type="button" id="lead-run" hidden>Run sample enquiry</button>
+      </div>
+      <blockquote>“Can you help automate replies from our website contact form? We’d like to start this month.”</blockquote>
+      <ol class="lead-stages" aria-label="Workflow stages">
+        <li><strong>Form</strong><span>Receive the enquiry</span></li>
+        <li><strong>AI</strong><span>Classify and draft a reply</span></li>
+        <li><strong>Sheets</strong><span>Log the lead</span></li>
+        <li><strong>Gmail</strong><span>Prepare the owner alert</span></li>
+      </ol>
+      <p id="lead-status" role="status" hidden></p>
+      <div id="lead-result" hidden>
+        <p><strong>Draft reply</strong></p>
+        <p>Thanks for getting in touch. We can help automate replies from your contact form. Which form tool do you use, and what would you like each reply to include?</p>
+        <p class="muted">This demo runs in your browser with no emails sent or spreadsheet writes.</p>
+      </div>
+      <a href="https://github.com/AbbasiSarah/n8n-ai-lead-responder">View the n8n workflow on GitHub</a>
     </div>
   </div>
 </section>
@@ -69,32 +170,66 @@ layout: default
 
 <section class="band rm-teaser">
   <div class="wrap">
-    <a class="reel-empty" href="{{ '/roadmap/' | relative_url }}">
+    <a class="reel-empty" href="/roadmap/">
       <span class="play" aria-hidden="true">→</span>
       <span><b>New: the SheCodesAI Machine Learning Roadmap</b><br>A clickable path from Python to LLMs and agents, with free resources and a project for every step.</span>
     </a>
   </div>
 </section>
 
-<section class="band rm-teaser">
+<section class="band games-section" id="games" aria-labelledby="games-title">
   <div class="wrap">
-    <a class="reel-empty" href="{{ '/play/' | relative_url }}">
-      <span class="play" aria-hidden="true">▶</span>
-      <span><b>Play Code Quest</b><br>Fix bugs, predict outputs and earn shareable badges and a certificate across 5 worlds, from Python to AI agents. Free, in your browser.</span>
-    </a>
+    <h2 id="games-title">Play &amp; practise</h2>
+    <div class="games-grid">
+      <article class="game-tile game-quest">
+        <div class="game-art" aria-hidden="true">
+          <span class="game-symbol">&lt;/&gt;</span>
+          <span class="game-pixel pixel-top"></span><span class="game-pixel pixel-bottom"></span>
+        </div>
+        <div class="game-text">
+          <h3>Code Quest</h3>
+          <p>Fix bugs, predict outputs, and collect badges across five worlds, from Python to AI agents.</p>
+          <a class="btn primary" href="/play/">Play Code Quest</a>
+        </div>
+      </article>
+      <article class="game-tile game-arcade">
+        <div class="game-art" aria-hidden="true">
+          <img class="game-symbol" src="/shecodes-arcade-192.png" alt="" width="192" height="192" loading="lazy">
+          <span class="game-pixel pixel-top"></span><span class="game-pixel pixel-bottom"></span>
+        </div>
+        <div class="game-text">
+          <h3>SheCodesAI Arcade</h3>
+          <p>Play quick games in your browser or install the Arcade for offline play.</p>
+          <a class="btn primary" href="/arcade.html">Open the Arcade</a>
+        </div>
+      </article>
+      <article class="game-tile game-stack">
+        <div class="game-art" aria-hidden="true">
+          <span class="game-symbol">&gt;_</span>
+          <span class="game-pixel pixel-top"></span><span class="game-pixel pixel-bottom"></span>
+        </div>
+        <div class="game-text">
+          <h3>Stack Sprint</h3>
+          <p>Read short Python, C++, or Java snippets and predict the output.</p>
+          <a class="btn" href="/stack-sprint.html">Play Stack Sprint</a>
+        </div>
+      </article>
+      <article class="game-tile game-coil">
+        <div class="game-art" aria-hidden="true">
+          <span class="game-symbol coil-symbol"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="game-pixel pixel-top"></span><span class="game-pixel pixel-bottom"></span>
+        </div>
+        <div class="game-text">
+          <h3>Coin Coil</h3>
+          <p>Guide the coil and collect coins as the board gets more crowded.</p>
+          <a class="btn" href="/coin-coil.html">Play Coin Coil</a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="band rm-teaser">
-  <div class="wrap">
-    <a class="reel-empty" href="{{ '/arcade.html' | relative_url }}">
-      <span class="play" aria-hidden="true">▶</span>
-      <span><b>New: the SheCodesAI Arcade</b><br>Five quick games, including Stack Sprint and Coin Coil. Play free in your browser, or install the Arcade and play offline.</span>
-    </a>
-  </div>
-</section>
-
-<section class="band alt">
+<section class="band alt" id="trends">
   <div class="wrap">
     <p class="kicker">AI Trends</p>
     <h2>Latest posts</h2>
@@ -108,6 +243,60 @@ layout: default
       {% endfor %}
     </div>
     <a class="more" href="{{ '/blog/' | relative_url }}">All posts →</a>
+  </div>
+</section>
+
+<section class="band alt" id="talks" aria-labelledby="talks-title">
+  <div class="wrap">
+    <p class="kicker">Speaking</p>
+    <h2 id="talks-title">Talks &amp; workshops</h2>
+    <div class="speaking-layout">
+      <article class="speaking-feature">
+        <img src="/assets/img/sara-conference.webp" alt="Sara Abbasi seated on the Pakistan Water Week conference panel" width="1066" height="1599" loading="lazy">
+        <div class="speaking-copy">
+          <p class="kicker">Panelist · November 2026</p>
+          <h3>Pakistan Water Week</h3>
+          <p>AI and digital twins for resilient agriculture and water management.</p>
+        </div>
+      </article>
+      <div class="speaking-events">
+        <article>
+          <p class="kicker">Workshop facilitator · November 2026</p>
+          <h3>AI Agents using n8n</h3>
+          <p>Hands-on workshop at Fatima Jinnah Women University, Rawalpindi.</p>
+        </article>
+        <article>
+          <p class="kicker">Guest speaker</p>
+          <h3>Machine Learning for Engineers</h3>
+          <p>CPD seminar at Hamdard University, organised by the Faculty of Engineering Sciences and Technology and the IEEE Computational Intelligence Society.</p>
+        </article>
+        <article>
+          <p class="kicker">Guest speaker · December 2024</p>
+          <h3>Transforming Industries with AI</h3>
+          <p>Talk at International Islamic University Islamabad.</p>
+        </article>
+      </div>
+    </div>
+    <p class="more"><a href="https://www.linkedin.com/in/sara-abbasi-552a1b115/">More on LinkedIn</a></p>
+  </div>
+</section>
+
+<section class="band" id="highlights" aria-labelledby="highlights-title">
+  <div class="wrap">
+    <h2 id="highlights-title">Visits &amp; recognition</h2>
+    <div class="grid">
+      <article class="card">
+        <p class="kicker">Award · 2024</p>
+        <h3>Employee of the Year</h3>
+        <p>Beaconhouse International College recognised my work at its awards event at the Pakistan National Council of the Arts.</p>
+        <div class="card-links"><a class="btn small" href="https://www.linkedin.com/posts/sara-abbasi-552a1b115_i-am-excited-to-share-that-i-have-been-honored-activity-7247165365338722305-jZNo">View award photos on LinkedIn</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">Industry visit · May 2026</p>
+        <h3>Nayatel</h3>
+        <p>An industry visit connecting classroom learning with technology work at a Pakistani telecom provider.</p>
+      </article>
+    </div>
   </div>
 </section>
 
