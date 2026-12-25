@@ -1,4 +1,22 @@
 (() => {
+  // Play a Short on the page; YouTube loads only after a click.
+  for (const card of document.querySelectorAll('[data-short]')) {
+    card.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(card.dataset.short) + '?autoplay=1&playsinline=1&rel=0';
+      frame.title = card.querySelector('.short-title').textContent;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = card.className;
+      card.querySelector('.short-frame').replaceChildren(frame);
+      box.append(...card.childNodes);
+      card.replaceWith(box);
+    });
+  }
+
   const root = document.documentElement;
   const display = document.querySelector('.site-display');
   const theme = document.querySelector('#theme-toggle');

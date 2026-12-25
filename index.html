@@ -333,7 +333,19 @@ layout: default
 <section class="band alt" id="videos">
   <div class="wrap">
     <p class="kicker">Videos</p>
-    <h2>Reels from SheCodesAI</h2>
+    <h2>Latest Shorts</h2>
+    {% if site.data.shorts and site.data.shorts.size > 0 %}
+    <div class="vids shorts">
+      {% for s in site.data.shorts %}
+      <a class="vid short" href="https://www.youtube.com/shorts/{{ s.id }}" data-short="{{ s.id }}">
+        <span class="short-frame"><img src="{{ s.thumb }}" alt="" loading="lazy"><span class="short-play" aria-hidden="true"></span></span>
+        <span class="short-title">{{ s.title | escape }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="more-vids"><a href="https://www.youtube.com/channel/UCj-phj96BMnCcNJg9zYeXcw">Subscribe on YouTube →</a> &nbsp; <a href="{{ site.instagram }}">Follow on Instagram →</a></p>
+    {% endif %}
+    <h2 class="demo-title">Project demos and reels</h2>
     {% if site.data.videos and site.data.videos.size > 0 %}
     <div class="vids">
       {% for v in site.data.videos %}

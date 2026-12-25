@@ -1,0 +1,32 @@
+name: Latest Shorts
+on:
+  schedule:
+    - cron: "23 14 * * *"   # 7:23 PM in Pakistan
+    - cron: "23 17 * * *"   # 10:23 PM in Pakistan
+    - cron: "23 5 * * *"    # 10:23 AM in Pakistan
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/scripts/latest_shorts.py", ".github/workflows/latest-shorts.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency: latest-shorts
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/latest_shorts.py
+      - name: Save and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add _data/shorts.yml
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update latest Shorts"
+          git pull --rebase origin main
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
