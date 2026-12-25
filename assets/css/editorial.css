@@ -499,7 +499,6 @@ html[data-motion="on"] .lead-stages [data-state="running"] { animation: journey-
 .stage-grid .stage-main { grid-column: span 7; grid-row: span 2; }
 .stage-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 40%; border-radius: 16px; margin-bottom: 16px; }
 .stage-grid .stage-main img { aspect-ratio: 1 / 1; object-position: center; }
-.stage-grid article:last-child img { object-position: center 57%; }
 .stage-grid h3 { font: 400 clamp(1.6rem,2.4vw,2.2rem)/1.1 var(--display); margin: .2em 0; }
 .stage-grid p:last-child { margin: 0; color: var(--muted); }
 .stage-more { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 clamp(18px,3vw,36px); margin-top: clamp(28px,4vw,52px); }
@@ -516,3 +515,13 @@ html[data-motion="on"] .lead-stages [data-state="running"] { animation: journey-
   .vids, #projects .grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; padding-bottom: 10px; }
   .vids > *, #projects .grid > * { flex: 0 0 82%; scroll-snap-align: start; margin: 0; }
 }
+
+.stage-grid .stage-wide { grid-column: 1 / -1; }
+.stage-grid .stage-wide img { aspect-ratio: 16 / 9; object-position: center 70%; }
+.wide-pic { aspect-ratio: 16 / 11; object-position: center; }
+.speak-intro { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(24px,5vw,72px); align-items: center; }
+.speak-intro > img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; border-radius: 20px; }
+@media (max-width: 800px) { .speak-intro { grid-template-columns: 1fr; } }
+.card-pic { height: auto; }
+#highlights .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 740px) { #highlights .grid { grid-template-columns: 1fr; } }
