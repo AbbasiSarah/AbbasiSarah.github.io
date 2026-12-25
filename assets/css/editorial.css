@@ -556,3 +556,4 @@ html[data-motion="on"] .lead-stages [data-state="running"] { animation: journey-
 .short-title { padding: 6px 12px 14px; font-weight: 600; font-size: .98rem; line-height: 1.4; }
 a.short:hover .short-title { text-decoration: underline; }
 .demo-title { margin-top: clamp(40px,6vw,72px); }
+@media (max-width: 860px) { .vids { overflow-y: hidden; } .vids > * { flex: 0 0 min(72vw, 260px); } }
