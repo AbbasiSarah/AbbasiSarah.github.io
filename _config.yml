@@ -27,6 +27,8 @@ collections:
 defaults:
   - scope: { path: "", type: "newsletter" }
     values: { layout: issue }
+  - scope: { path: "arcade-app.html" }
+    values: { sitemap: false }
 
 # Freelance profiles: paste your links between the quotes when they are ready
 fiverr: ""
@@ -37,3 +39,7 @@ permalink: /blog/:title/
 markdown: kramdown
 timezone: Asia/Karachi
 exclude: [README.md, HOW-TO-UPDATE.md, LICENSE]
+
+# Makes sitemap.xml and robots.txt by itself, so Google can find every page
+plugins:
+  - jekyll-sitemap

@@ -557,3 +557,4 @@ html[data-motion="on"] .lead-stages [data-state="running"] { animation: journey-
 a.short:hover .short-title { text-decoration: underline; }
 .demo-title { margin-top: clamp(40px,6vw,72px); }
 @media (max-width: 860px) { .vids { overflow-y: hidden; } .vids > * { flex: 0 0 min(72vw, 260px); } }
+.privacy { max-width: 760px; } .privacy h2 { font-size: clamp(1.7rem,3vw,2.2rem); margin-top: 1.6em; } .privacy li { margin-block: .5em; }
