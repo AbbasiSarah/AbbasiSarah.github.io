@@ -201,7 +201,7 @@
       .observe(root, { attributes: true, attributeFilter: ['data-motion'] });
 
     // Skills ticker right under the hero
-    var skills = ['Python', 'Machine Learning', 'Deep Learning', 'NumPy', 'PyTorch', 'n8n automation',
+    var skills = ['Python', 'Machine Learning', 'Deep Learning', 'NumPy', 'scikit-learn', 'n8n automation',
       'AI agents', 'RAG', 'Data Science', 'Conformal prediction', 'Teaching', 'Research'];
     var ticker = document.createElement('div');
     ticker.className = 'skill-ticker';

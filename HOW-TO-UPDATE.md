@@ -20,6 +20,22 @@ Your text here. Use ## for a heading, **bold**, and [link text](https://...).
 ```
 4. Click **Commit changes**.
 
+## Add a newsletter issue
+1. Open the `_newsletter` folder and click **Add file → Create new file**. Name it like `my-issue-title.md`.
+2. Paste this at the top, then write the issue below it:
+
+```
+---
+title: "Your subject line"
+number: 2
+date: 2027-01-01
+summary: "Plus: three short topics from this issue."
+---
+```
+3. Click **Commit changes**. The newest issue shows on the homepage by itself.
+
+When you have a sign-up page, paste its link in `_config.yml` after `newsletter_url:` and a **Subscribe free** button appears.
+
 ## Add an Instagram Reel
 1. On Instagram, open the reel → **...** → **Copy link**.
 2. Open `_data/reels.yml`, click the pencil (Edit), and add a new line at the top of the list:

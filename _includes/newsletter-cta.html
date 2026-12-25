@@ -1,0 +1,3 @@
+{% if site.newsletter_url and site.newsletter_url != "" %}<a class="btn primary" href="{{ site.newsletter_url }}">Subscribe free</a>
+<a class="btn" href="{{ '/newsletter/' | relative_url }}">All issues</a>{% else %}<a class="btn primary" href="{{ '/newsletter/' | relative_url }}">See all issues</a>
+<a class="btn" href="{{ site.linkedin }}">Follow on LinkedIn</a>{% endif %}

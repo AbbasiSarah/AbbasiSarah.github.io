@@ -7,8 +7,8 @@ layout: default
       <h1 id="home-title">I teach, research<br>and build <em>with AI.</em></h1>
       <p class="lead">I’m a computer science lecturer in Islamabad. I build machine learning projects, share what I learn, and make coding easier to start.</p>
       <div class="cta">
-        <a class="btn primary" href="#projects">Explore projects</a>
-        <a class="btn" href="#about">About me</a>
+        <a class="btn primary" href="#projects">Explore my work</a>
+        <a class="btn" href="{{ '/speaking/' | relative_url }}">Invite me to speak</a>
       </div>
     </div>
     <figure class="editorial-portrait hero-portrait-depth cartoon-portrait">
@@ -29,7 +29,82 @@ layout: default
     </figure>
   </div>
 </section>
-<section class="band" id="about" aria-labelledby="about-title">
+
+<section class="facts" aria-label="At a glance">
+  <div class="wrap">
+    <dl>
+      <div><dt>Years teaching computer science</dt><dd>4</dd></div>
+      <div><dt>Published research papers</dt><dd>2</dd></div>
+      <div><dt>Projects you can open and try</dt><dd>{{ site.data.projects.size }}</dd></div>
+      <div><dt>AI news stories explained</dt><dd>{{ site.posts.size }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band alt" id="talks" aria-labelledby="talks-title">
+  <div class="wrap">
+    <p class="kicker">Speaking</p>
+    <h2 id="talks-title">On stage and in the room</h2>
+    <div class="stage-grid">
+      <article class="stage-main">
+        <img src="/assets/img/sara-g4g-presenting.webp" alt="Sara Abbasi speaking with a microphone at Cowork24, in front of an AI DataYard welcome slide" width="1207" height="1024" loading="lazy">
+        <p class="kicker">Speaker · December 2026</p>
+        <h3>Girls for Girls</h3>
+        <p>Presenting for AI DataYard at the Girls for Girls event, held at Cowork24.</p>
+      </article>
+      <article>
+        <img src="/assets/img/sara-g4g-panel.webp" alt="Sara Abbasi seated with fellow speakers at the Girls for Girls event" width="1207" height="800" loading="lazy">
+        <p class="kicker">With fellow speakers · December 2026</p>
+        <h3>AI DataYard at Cowork24</h3>
+        <p>Joining other women in tech to talk with attendees.</p>
+      </article>
+      <article>
+        <img src="/assets/img/sara-conference.webp" alt="Sara Abbasi seated on the Pakistan Water Week conference panel" width="1066" height="1599" loading="lazy">
+        <p class="kicker">Panelist · November 2026</p>
+        <h3>Pakistan Water Week</h3>
+        <p>AI and digital twins for resilient agriculture and water management.</p>
+      </article>
+    </div>
+    <div class="speaking-events stage-more">
+        <article>
+          <p class="kicker">Workshop facilitator · November 2026</p>
+          <h3>AI Agents using n8n</h3>
+          <p>Hands-on workshop at Fatima Jinnah Women University, Rawalpindi.</p>
+        </article>
+        <article>
+          <p class="kicker">Guest speaker</p>
+          <h3>Machine Learning for Engineers</h3>
+          <p>CPD seminar at Hamdard University, organised by the Faculty of Engineering Sciences and Technology and the IEEE Computational Intelligence Society.</p>
+        </article>
+        <article>
+          <p class="kicker">Guest speaker · December 2024</p>
+          <h3>Transforming Industries with AI</h3>
+          <p>Talk at International Islamic University Islamabad.</p>
+        </article>
+    </div>
+    <p class="more"><a class="btn primary" href="{{ '/speaking/' | relative_url }}">Invite me to speak</a></p>
+  </div>
+</section>
+
+{% assign issue = site.newsletter | sort: "date" | last %}
+<section class="band" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="wrap news-home">
+    <div>
+      <p class="kicker">Newsletter</p>
+      <h2 id="newsletter-title">SheCodesAI Weekly</h2>
+      <p>What changed in AI this week, why it matters, and one thing to try yourself. Written for students and beginners.</p>
+      <div class="cta">{% include newsletter-cta.html %}</div>
+    </div>
+    <a class="issue-card" href="{{ issue.url | relative_url }}">
+      <span class="date">Issue {{ issue.number }} · {{ issue.date | date: "%-d %B %Y" }}</span>
+      <span class="t">{{ issue.title }}</span>
+      <span class="s">{{ issue.summary }}</span>
+      <span class="go">Read this issue →</span>
+    </a>
+  </div>
+</section>
+
+<section class="band alt" id="about" aria-labelledby="about-title">
   <div class="wrap editorial-about">
     <div>
       <p class="kicker">About</p>
@@ -58,6 +133,36 @@ layout: default
         <a href="/roadmap/">Open the ML Roadmap</a>
         <a href="/play/">Play Code Quest</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <p class="kicker">Projects</p>
+    <h2>Things I built</h2>
+    <div class="grid">
+      {% for p in site.data.projects %}
+      <article class="card{% if p.video %} has-pic{% endif %}">
+        {% if p.video %}<img class="card-pic" src="{{ '/assets/videos/' | append: p.video | append: '.jpg' | relative_url }}" alt="Screenshot of {{ p.title | escape }}" loading="lazy">{% endif %}
+        <div class="chips">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+        {% if p.result %}<p class="result">{{ p.result }}</p>{% endif %}
+        {% if p.video %}
+        <details class="demo">
+          <summary>▶ Watch the demo</summary>
+          <video controls playsinline preload="none" poster="{{ '/assets/videos/' | append: p.video | append: '.jpg' | relative_url }}">
+            <source src="{{ '/assets/videos/' | append: p.video | append: '.mp4' | relative_url }}" type="video/mp4">
+          </video>
+        </details>
+        {% endif %}
+        <div class="card-links">
+          {% if p.demo %}<a class="btn primary small" href="{{ p.demo }}">Live demo</a>{% endif %}
+          {% if p.code %}<a class="btn small" href="{{ p.code }}">Code</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -115,56 +220,6 @@ layout: default
       </div>
       <a href="https://github.com/AbbasiSarah/n8n-ai-lead-responder">View the n8n workflow on GitHub</a>
     </div>
-  </div>
-</section>
-
-<section class="band" id="projects">
-  <div class="wrap">
-    <p class="kicker">Projects</p>
-    <h2>Things I built</h2>
-    <div class="grid">
-      {% for p in site.data.projects %}
-      <article class="card">
-        <div class="chips">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.summary }}</p>
-        {% if p.result %}<p class="result">{{ p.result }}</p>{% endif %}
-        {% if p.video %}
-        <details class="demo">
-          <summary>▶ Watch the demo</summary>
-          <video controls playsinline preload="none" poster="{{ '/assets/videos/' | append: p.video | append: '.jpg' | relative_url }}">
-            <source src="{{ '/assets/videos/' | append: p.video | append: '.mp4' | relative_url }}" type="video/mp4">
-          </video>
-        </details>
-        {% endif %}
-        <div class="card-links">
-          {% if p.demo %}<a class="btn primary small" href="{{ p.demo }}">Live demo</a>{% endif %}
-          {% if p.code %}<a class="btn small" href="{{ p.code }}">Code</a>{% endif %}
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="publications">
-  <div class="wrap">
-    <p class="kicker">Research</p>
-    <h2>Publications</h2>
-    <div class="posts">
-      {% for pub in site.data.publications %}
-      {% if pub.link %}<a class="post-row" href="{{ pub.link }}">{% else %}<div class="post-row">{% endif %}
-        <span class="date">{{ pub.status }}</span>
-        <span class="t">{{ pub.title }}</span>
-        <span class="s">{{ pub.authors }} · <i>{{ pub.venue }}</i></span>
-      {% if pub.link %}</a>{% else %}</div>{% endif %}
-      {% endfor %}
-    </div>
-    <p class="more">
-      {% if site.scholar and site.scholar != "" %}<a href="{{ site.scholar }}">Google Scholar →</a>{% endif %}
-      &nbsp; <a href="{{ site.orcid }}">ORCID →</a>
-      {% if site.researchgate and site.researchgate != "" %}&nbsp; <a href="{{ site.researchgate }}">ResearchGate →</a>{% endif %}
-    </p>
   </div>
 </section>
 
@@ -229,7 +284,28 @@ layout: default
   </div>
 </section>
 
-<section class="band alt" id="trends">
+<section class="band alt" id="publications">
+  <div class="wrap">
+    <p class="kicker">Research</p>
+    <h2>Publications</h2>
+    <div class="posts">
+      {% for pub in site.data.publications %}
+      {% if pub.link %}<a class="post-row" href="{{ pub.link }}">{% else %}<div class="post-row">{% endif %}
+        <span class="date">{{ pub.status }}</span>
+        <span class="t">{{ pub.title }}</span>
+        <span class="s">{{ pub.authors }} · <i>{{ pub.venue }}</i></span>
+      {% if pub.link %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+    </div>
+    <p class="more">
+      {% if site.scholar and site.scholar != "" %}<a href="{{ site.scholar }}">Google Scholar →</a>{% endif %}
+      &nbsp; <a href="{{ site.orcid }}">ORCID →</a>
+      {% if site.researchgate and site.researchgate != "" %}&nbsp; <a href="{{ site.researchgate }}">ResearchGate →</a>{% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="band" id="trends">
   <div class="wrap">
     <p class="kicker">AI Trends</p>
     <h2>Latest posts</h2>
@@ -246,61 +322,7 @@ layout: default
   </div>
 </section>
 
-<section class="band alt" id="talks" aria-labelledby="talks-title">
-  <div class="wrap">
-    <p class="kicker">Speaking</p>
-    <h2 id="talks-title">Talks &amp; workshops</h2>
-    <div class="speaking-layout">
-      <article class="speaking-feature">
-        <img src="/assets/img/sara-conference.webp" alt="Sara Abbasi seated on the Pakistan Water Week conference panel" width="1066" height="1599" loading="lazy">
-        <div class="speaking-copy">
-          <p class="kicker">Panelist · November 2026</p>
-          <h3>Pakistan Water Week</h3>
-          <p>AI and digital twins for resilient agriculture and water management.</p>
-        </div>
-      </article>
-      <div class="speaking-events">
-        <article>
-          <p class="kicker">Workshop facilitator · November 2026</p>
-          <h3>AI Agents using n8n</h3>
-          <p>Hands-on workshop at Fatima Jinnah Women University, Rawalpindi.</p>
-        </article>
-        <article>
-          <p class="kicker">Guest speaker</p>
-          <h3>Machine Learning for Engineers</h3>
-          <p>CPD seminar at Hamdard University, organised by the Faculty of Engineering Sciences and Technology and the IEEE Computational Intelligence Society.</p>
-        </article>
-        <article>
-          <p class="kicker">Guest speaker · December 2024</p>
-          <h3>Transforming Industries with AI</h3>
-          <p>Talk at International Islamic University Islamabad.</p>
-        </article>
-      </div>
-    </div>
-    <p class="more"><a href="https://www.linkedin.com/in/sara-abbasi-552a1b115/">More on LinkedIn</a></p>
-  </div>
-</section>
-
-<section class="band" id="highlights" aria-labelledby="highlights-title">
-  <div class="wrap">
-    <h2 id="highlights-title">Visits &amp; recognition</h2>
-    <div class="grid">
-      <article class="card">
-        <p class="kicker">Award · 2024</p>
-        <h3>Employee of the Year</h3>
-        <p>Beaconhouse International College recognised my work at its awards event at the Pakistan National Council of the Arts.</p>
-        <div class="card-links"><a class="btn small" href="https://www.linkedin.com/posts/sara-abbasi-552a1b115_i-am-excited-to-share-that-i-have-been-honored-activity-7247165365338722305-jZNo">View award photos on LinkedIn</a></div>
-      </article>
-      <article class="card">
-        <p class="kicker">Industry visit · May 2026</p>
-        <h3>Nayatel</h3>
-        <p>An industry visit connecting classroom learning with technology work at a Pakistani telecom provider.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="videos">
+<section class="band alt" id="videos">
   <div class="wrap">
     <p class="kicker">Videos</p>
     <h2>Reels from SheCodesAI</h2>
@@ -330,5 +352,24 @@ layout: default
       <span><b>Coding tips, AI news and project walkthroughs</b><br>Watch the latest reels on Instagram @shecodess.ai</span>
     </a>
     {% endif %}
+  </div>
+</section>
+
+<section class="band" id="highlights" aria-labelledby="highlights-title">
+  <div class="wrap">
+    <h2 id="highlights-title">Visits &amp; recognition</h2>
+    <div class="grid">
+      <article class="card">
+        <p class="kicker">Award · 2024</p>
+        <h3>Employee of the Year</h3>
+        <p>Beaconhouse International College recognised my work at its awards event at the Pakistan National Council of the Arts.</p>
+        <div class="card-links"><a class="btn small" href="https://www.linkedin.com/posts/sara-abbasi-552a1b115_i-am-excited-to-share-that-i-have-been-honored-activity-7247165365338722305-jZNo">View award photos on LinkedIn</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">Industry visit · May 2026</p>
+        <h3>Nayatel</h3>
+        <p>An industry visit connecting classroom learning with technology work at a Pakistani telecom provider.</p>
+      </article>
+    </div>
   </div>
 </section>

@@ -17,6 +17,17 @@ scholar: "https://scholar.google.com/citations?user=wgCZlMkAAAAJ"
 researchgate: "https://www.researchgate.net/profile/Sara-Abbasi-20"
 email: ""
 
+# Newsletter: when your sign-up page is ready (for example on beehiiv), paste its
+# link between the quotes. A "Subscribe" button then appears across the site.
+newsletter_url: ""
+collections:
+  newsletter:
+    output: true
+    permalink: /newsletter/:title/
+defaults:
+  - scope: { path: "", type: "newsletter" }
+    values: { layout: issue }
+
 # Freelance profiles: paste your links between the quotes when they are ready
 fiverr: ""
 upwork: "https://www.upwork.com/freelancers/~01c434910f17cdd584"

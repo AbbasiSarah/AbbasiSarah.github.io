@@ -1,0 +1,25 @@
+---
+layout: default
+title: Newsletter
+summary: "SheCodesAI Weekly: what changed in AI this week, why it matters, and one thing to try. Written by Sara Abbasi for students and beginners."
+---
+<section class="band first" id="newsletter">
+  <div class="wrap">
+    <p class="kicker">Newsletter</p>
+    <h1 class="page-title">SheCodesAI Weekly</h1>
+    <p class="lead">What changed in AI this week, why it matters, and one thing to try yourself. Plain words, checked sources, about a five-minute read.</p>
+    <div class="cta issue-cta">{% if site.newsletter_url and site.newsletter_url != "" %}<a class="btn primary" href="{{ site.newsletter_url }}">Subscribe free</a>{% endif %}<a class="btn" href="{{ site.linkedin }}">Follow on LinkedIn</a><a class="btn" href="{{ site.instagram }}">Follow on Instagram</a></div>
+    <h2 class="issues-title">Issues</h2>
+    <div class="posts">
+      {% assign issues = site.newsletter | sort: "date" | reverse %}
+      {% for i in issues %}
+      <a class="post-row" href="{{ i.url | relative_url }}">
+        <span class="date">Issue {{ i.number }} · {{ i.date | date: "%d %b %Y" }}</span>
+        <span class="t">{{ i.title }}</span>
+        <span class="s">{{ i.summary }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="more"><a href="{{ '/blog/' | relative_url }}">Want daily stories? Read AI Trends →</a></p>
+  </div>
+</section>

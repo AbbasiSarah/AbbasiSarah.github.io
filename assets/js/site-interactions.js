@@ -20,7 +20,7 @@
     theme.setAttribute('aria-pressed', String(value === 'light'));
   }
 
-  const pageIcons = { '/roadmap/': 'roadmap', '/blog/': 'trends', '/hire/': 'hire', '/play/': 'games' };
+  const pageIcons = { '/roadmap/': 'roadmap', '/blog/': 'trends', '/hire/': 'hire', '/speaking/': 'talks', '/newsletter/': 'newsletter' };
   const sectionHeadings = [...document.querySelectorAll('main .band h2, main .page-title, footer .tag')];
   const pageHeading = document.querySelector('main h1');
   if (pageHeading && pageIcons[location.pathname] && !sectionHeadings.includes(pageHeading)) {
@@ -48,7 +48,7 @@
         }
       }, { threshold: 0.12 })
     : null;
-  const animated = [...sectionHeadings, ...document.querySelectorAll('.editorial-intro, #projects .card, #talks .speaking-layout, .game-tile, .journey-card')];
+  const animated = [...sectionHeadings, ...document.querySelectorAll('.editorial-intro, #projects .card, #talks .stage-grid, .game-tile, .journey-card')];
 
   function applyMotion(value) {
     const enabled = value === 'on' && !prefersReduced.matches;
