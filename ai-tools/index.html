@@ -1,0 +1,62 @@
+---
+layout: default
+title: Which free AI tool should I use?
+seo_title: "Best free AI tool for every task, with ready prompts (2026)"
+summary: "Find the best free AI tool for studying, presentations, CVs, research, images, video, coding and automation. Pick a task and copy a ready prompt."
+---
+<section class="band first">
+  <div class="wrap">
+    <p class="kicker">Free tool</p>
+    <h1 class="page-title">Which free AI tool should I use?</h1>
+    <p class="lead">Pick your task. You get one free tool to start with and a prompt you can copy.</p>
+    <div class="ai-finder" id="ai-finder" hidden>
+      <div class="ai-fields">
+        <label for="ai-task">What do you want to do?</label>
+        <select id="ai-task">{% for t in site.data.ai_tools %}<option value="{{ t.id }}">{{ t.task }}</option>{% endfor %}</select>
+        <label for="ai-topic">What is it about?</label>
+        <input id="ai-topic" type="text" maxlength="200" autocomplete="off">
+      </div>
+      <div class="ai-result">
+        <p class="kicker">Start with</p>
+        <h2 id="ai-name"></h2>
+        <p id="ai-why"></p>
+        <p class="muted" id="ai-free"></p>
+        <label for="ai-prompt">Your prompt</label>
+        <textarea id="ai-prompt" rows="8" readonly></textarea>
+        <div class="cta issue-cta"><button class="btn primary" type="button" id="ai-copy">Copy prompt</button><a class="btn" id="ai-open" target="_blank" rel="noopener">Open the tool</a></div>
+        <p class="muted" id="ai-status" role="status"></p>
+      </div>
+    </div>
+    <p class="muted">What you type stays in your browser. Nothing is sent to me.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Best free AI tools by task</h2>
+    <p class="lead">These are my picks, not adverts, and nobody paid to be here. I checked the free plans on 26 December 2026. They can change, so look at the tool's own page too.</p>
+    <div class="grid">{% for t in site.data.ai_tools %}
+      <article class="card ai-card" id="{{ t.id }}" data-hint="{{ t.hint | escape }}">
+        <p class="kicker">{{ t.task }}</p>
+        <h3>{{ t.tool }}{% if t.aka %} <small>({{ t.aka }})</small>{% endif %}</h3>
+        <p class="ai-why">{{ t.why }}</p>
+        <p class="ai-free">{{ t.free }}</p>
+        <details><summary>See the prompt</summary><p class="ai-prompt">{{ t.prompt }}</p></details>
+        <a href="{{ t.url }}" target="_blank" rel="noopener">Open {{ t.tool }}</a>
+      </article>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Before you use the answer</h2>
+    <div class="grid">
+      <article class="card"><h3>Check the facts</h3><p>AI can sound sure and still be wrong. Open the source for every number, date and quote.</p></article>
+      <article class="card"><h3>Keep private things private</h3><p>Don't paste ID numbers, passwords, bank details or other people's information.</p></article>
+      <article class="card"><h3>Follow your class rules</h3><p>Ask your teacher what is allowed. Use AI to learn and improve, and do the final work yourself.</p></article>
+    </div>
+    {% if site.guide_url and site.guide_url != "" %}<p class="lead">Ready to build something? <a href="{{ '/guide/' | relative_url }}">Make your first complete ML project</a> with my step-by-step guide.</p>{% endif %}
+  </div>
+</section>
+<script src="{{ '/assets/js/ai-tools.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

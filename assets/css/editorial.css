@@ -558,3 +558,15 @@ a.short:hover .short-title { text-decoration: underline; }
 .demo-title { margin-top: clamp(40px,6vw,72px); }
 @media (max-width: 860px) { .vids { overflow-y: hidden; } .vids > * { flex: 0 0 min(72vw, 260px); } }
 .privacy { max-width: 760px; } .privacy h2 { font-size: clamp(1.7rem,3vw,2.2rem); margin-top: 1.6em; } .privacy li { margin-block: .5em; }
+
+/* Free AI tool finder (/ai-tools/) */
+.ai-finder { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:28px; margin:28px 0 16px; padding:clamp(18px,3vw,34px); border:1px solid var(--line); border-radius:16px; background:var(--navy-800); }
+.ai-finder[hidden] { display:none; }
+.ai-finder label { display:block; margin:0 0 6px; font-weight:600; }
+.ai-finder select, .ai-finder input, .ai-finder textarea { width:100%; box-sizing:border-box; margin:0 0 18px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--navy-900); color:var(--ink); font:400 1rem/1.5 var(--body); }
+.ai-finder textarea { resize:vertical; }
+.ai-finder button { cursor:pointer; }
+.ai-result h2 { margin:.1em 0 .3em; }
+.ai-card { scroll-margin-top:110px; align-content:start; }
+.ai-card small { font-size:.7em; color:var(--muted); }
+@media (max-width:760px) { .ai-finder { grid-template-columns:minmax(0,1fr); gap:8px; } }
