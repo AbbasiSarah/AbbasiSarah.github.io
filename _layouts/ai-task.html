@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% for t in site.data.ai_tools %}{% if t.id == page.task %}<article class="wrap post">
+  <a class="back" href="{{ '/ai-tools/' | relative_url }}">← All AI tools</a>
+  <p class="kicker">Free tool · Checked {{ page.checked }}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.lead }}</p>
+  <div class="prose">
+    <h2>Quick answer</h2>
+    <p><b>Start with {{ t.tool }}{% if t.aka %} ({{ t.aka }}){% endif %}.</b> {{ t.why }} {{ t.free }}</p>
+    <h2>The prompt to copy</h2>
+    <blockquote><p>{{ t.prompt }}</p></blockquote>
+    <p>Replace [TOPIC] with your own, for example "{{ t.hint }}". Or <a href="{{ '/ai-tools/' | relative_url }}#{{ t.id }}">type your topic in my tool finder</a> and copy the finished prompt with one click.</p>
+    <p><a class="btn primary" href="{{ t.url }}" target="_blank" rel="noopener">Open {{ t.tool }}</a></p>
+    {{ content }}
+    <h2>More free AI tools, by task</h2>
+    <ul>{% for o in site.data.ai_tools %}{% if o.guide and o.id != t.id %}<li><a href="{{ o.guide | relative_url }}">{{ o.guide_title }}</a></li>{% endif %}{% endfor %}
+    <li><a href="{{ '/ai-tools/' | relative_url }}">All ten tasks, with a prompt for each</a></li></ul>
+  </div>
+  <p class="signoff">Written by {{ site.author }}. This is my own pick, not an advert, and nobody paid to be here. Free plans can change, so check the tool's own page too.</p>
+</article>{% endif %}{% endfor %}

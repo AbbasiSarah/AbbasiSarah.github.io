@@ -10,7 +10,9 @@
   "hint": "Photosynthesis, chapter 4",
   "prompt": "Using only my uploaded sources, help me study: [TOPIC]. First explain the main ideas in simple words. Then ask me 10 exam-style questions, one at a time. After each answer, tell me what I missed and name the source page or section. If something is not in my sources, say so.",
   "heading": "Best free AI tool for studying",
-  "tip": "Upload your notes or textbook chapter, ask for a short summary, then ask it to quiz you."
+  "tip": "Upload your notes or textbook chapter, ask for a short summary, then ask it to quiz you.",
+  "guide": "/ai-tools/free-ai-study-tool/",
+  "guide_title": "Free AI to study from your own notes, with a prompt"
  },
  {
   "id": "presentation",
@@ -22,7 +24,9 @@
   "hint": "Smog in Lahore, for a 5-minute class talk",
   "prompt": "Make a presentation about: [TOPIC]. Before you start, ask me who the audience is and how long I have to speak. Use one idea per slide, a clear title that states the point, and no more than 25 words on each slide. Add short speaker notes. Mark any fact I must check.",
   "heading": "Best free AI for making presentations",
-  "tip": "Agree on the outline first. Ask for the slides only when the order makes sense to you."
+  "tip": "Agree on the outline first. Ask for the slides only when the order makes sense to you.",
+  "guide": "/ai-tools/free-ai-presentation-maker/",
+  "guide_title": "Free AI to make a presentation, with a prompt to copy"
  },
  {
   "id": "cv",
@@ -34,7 +38,9 @@
   "hint": "Junior data analyst",
   "prompt": "Help me write a one-page CV for this job: [TOPIC]. Ask me about my education, projects, work and skills, one question at a time. Use only what I tell you. Never invent experience, numbers or skills. Then write clear bullet points that start with an action, and list what is missing for this job.",
   "heading": "Free AI tool and prompt for a CV",
-  "tip": "Paste the job advert after the prompt, but leave out your ID number and home address."
+  "tip": "Paste the job advert after the prompt, but leave out your ID number and home address.",
+  "guide": "/ai-tools/free-ai-cv-writer/",
+  "guide_title": "Free AI to write a CV, with an honest prompt"
  },
  {
   "id": "research",

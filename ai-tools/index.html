@@ -45,6 +45,7 @@ summary: "Which AI is best for study, research, presentations, a CV, video or co
         <p><b>Tip:</b> {{ t.tip }}</p>
         <details><summary>See the prompt</summary><p class="ai-prompt">{{ t.prompt }}</p></details>
         <a href="{{ t.url }}" target="_blank" rel="noopener">Open {{ t.tool }}</a>
+        {% if t.guide %}<a href="{{ t.guide | relative_url }}">Steps and examples: {{ t.guide_title }}</a>{% endif %}
       </article>{% endfor %}
     </div>
   </div>

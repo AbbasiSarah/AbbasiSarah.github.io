@@ -4,6 +4,9 @@
 {"@type":"Person","name":{{ site.author | jsonify }},"url":"{{ site.url }}/","description":{{ site.description | jsonify }},"sameAs":[{{ site.instagram | jsonify }},{{ site.linkedin | jsonify }},{{ site.github | jsonify }},{{ site.orcid | jsonify }},{{ site.scholar | jsonify }},{{ site.researchgate | jsonify }}]}
 ]}
 </script>
+{% elsif page.layout == "ai-task" %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.summary | jsonify }},"image":"{{ site.url }}{{ page.image }}","datePublished":"2026-12-26","mainEntityOfPage":"{{ site.url }}{{ page.url | replace: 'index.html', '' }}","author":{"@type":"Person","name":{{ site.author | jsonify }},"url":"{{ site.url }}/"}}
+</script>
 {% elsif page.url contains "/ai-tools/" %}<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":{{ page.title | jsonify }},"description":{{ page.summary | jsonify }},"url":"{{ site.url }}/ai-tools/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"author":{"@type":"Person","name":{{ site.author | jsonify }},"url":"{{ site.url }}/"}}
 </script>
