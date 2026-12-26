@@ -51,9 +51,18 @@ seo_title: "Sara Abbasi (SheCodesAI) · AI and machine learning for beginners"
   </div>
 </section>
 
-{% if site.guide_url and site.guide_url != "" %}<section class="band" id="guide" aria-labelledby="guide-title">
+{% if site.agent_guide_url and site.agent_guide_url != "" %}<section class="band" id="agent-guide" aria-labelledby="agent-guide-title">
   <div class="wrap">
     <p class="kicker">New guide</p>
+    <h2 id="agent-guide-title">Build your first AI agent with n8n</h2>
+    <p class="lead">Make a customer support agent for a practice shop, protect customer details, and test it with 10 questions. No coding experience needed.</p>
+    <div class="cta issue-cta"><a class="btn primary" href="{{ '/guide/n8n-ai-agent/' | relative_url }}">See the guide</a></div>
+  </div>
+</section>
+
+{% endif %}{% if site.guide_url and site.guide_url != "" %}<section class="band{% if site.agent_guide_url and site.agent_guide_url != "" %} alt{% endif %}" id="guide" aria-labelledby="guide-title">
+  <div class="wrap">
+    <p class="kicker">Beginner project</p>
     <h2 id="guide-title">Build your first complete ML project</h2>
     <p class="lead">A step-by-step machine learning project for beginners in free Google Colab: a PDF guide, working notebooks, exercises with solutions and practice data.</p>
     <div class="cta issue-cta"><a class="btn primary" href="{{ '/guide/' | relative_url }}">See the guide</a></div>

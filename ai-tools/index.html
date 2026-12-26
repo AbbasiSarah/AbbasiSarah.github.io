@@ -69,7 +69,7 @@ summary: "Which AI is best for study, research, presentations, a CV, video or co
       <article class="card"><h3>Keep private things private</h3><p>Don't paste ID numbers, passwords, bank details or other people's information.</p></article>
       <article class="card"><h3>Follow your class rules</h3><p>Ask your teacher what is allowed. Use AI to learn and improve, and do the final work yourself.</p></article>
     </div>
-    {% if site.guide_url and site.guide_url != "" %}<p class="lead">Ready to build something? <a href="{{ '/guide/' | relative_url }}">Make your first complete ML project</a> with my step-by-step guide.</p>{% endif %}
+    {% if site.guide_url and site.guide_url != "" %}<p class="lead">Ready to build something? <a href="{{ '/guide/' | relative_url }}">Make your first complete ML project</a> with my step-by-step guide.{% if site.agent_guide_url and site.agent_guide_url != "" %} Or <a href="{{ '/guide/n8n-ai-agent/' | relative_url }}">build your first AI agent with n8n</a>.{% endif %}</p>{% endif %}
   </div>
 </section>
 <script src="{{ '/assets/js/ai-tools.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

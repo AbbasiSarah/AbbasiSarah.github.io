@@ -1,0 +1,18 @@
+---
+layout: default
+title: Guides
+seo_title: "Beginner AI guides: machine learning projects and n8n AI agents"
+summary: "Step-by-step AI guides for beginners by Sara Abbasi: build a machine learning project in Google Colab or an AI agent with n8n, plus a free AI tool finder."
+---
+<section class="band first">
+  <div class="wrap">
+    <p class="kicker">Guides</p>
+    <h1 class="page-title">Build something real with AI</h1>
+    <p class="lead">Step-by-step guides in plain English. Each one ends with a project you can show.</p>
+    <div class="grid">
+      {% if site.agent_guide_url and site.agent_guide_url != "" %}<article class="card"><h2>Build your first AI agent with n8n</h2><p>Make a customer support agent for a practice shop, protect customer details, and test it. No coding experience needed.</p><p>{{ site.agent_guide_price }}</p><p><a href="{{ '/guide/n8n-ai-agent/' | relative_url }}">See the n8n AI agent guide</a></p></article>{% endif %}
+      {% if site.guide_url and site.guide_url != "" %}<article class="card"><h2>Build your first complete ML project</h2><p>Go from raw data to a tested machine learning model in Google Colab.</p><p>{{ site.guide_price }}</p><p><a href="{{ '/guide/' | relative_url }}">See the ML project guide</a></p></article>{% endif %}
+      <article class="card"><h2>Free AI tool finder</h2><p>Choose your task and get a free AI tool with a ready prompt.</p><p>Free</p><p><a href="{{ '/ai-tools/' | relative_url }}">Find a tool</a></p></article>
+    </div>
+  </div>
+</section>

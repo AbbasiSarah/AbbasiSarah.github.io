@@ -10,7 +10,10 @@
 {% elsif page.layout == "post" %}<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.summary | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","mainEntityOfPage":"{{ site.url }}{{ page.url }}","author":{"@type":"Person","name":{{ site.author | jsonify }},"url":"{{ site.url }}/"}}
 </script>
-{% elsif page.url contains "/guide/" and site.guide_url and site.guide_url != "" %}<script type="application/ld+json">
+{% elsif page.guide == "agent" and site.agent_guide_url and site.agent_guide_url != "" %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":{{ page.title | jsonify }},"description":{{ page.summary | jsonify }},"image":"{{ site.url }}{{ page.image }}","brand":{"@type":"Brand","name":{{ site.title | jsonify }}},"offers":{"@type":"Offer","price":"{{ site.agent_guide_price | remove: '$' }}","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"{{ site.url }}{{ page.url }}"}}
+</script>
+{% elsif page.url == "/guide/" and site.guide_url and site.guide_url != "" %}<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":{{ page.title | jsonify }},"description":{{ page.summary | jsonify }},"image":"{{ site.url }}{{ page.image }}","brand":{"@type":"Brand","name":{{ site.title | jsonify }}},"offers":{"@type":"Offer","price":"{{ site.guide_price | remove: '$' }}","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"{{ site.url }}/guide/"}}
 </script>
 {% endif %}

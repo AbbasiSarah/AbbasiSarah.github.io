@@ -1,0 +1,59 @@
+---
+layout: default
+guide: agent
+title: Build your first AI agent with n8n
+seo_title: "n8n AI agent tutorial for beginners: build a customer support agent"
+image: /assets/img/n8n-guide-cover.png
+summary: "Build an n8n AI agent step by step: a customer support agent for a small shop, with safe order lookup, 10 tests and a ready-made workflow. No coding needed."
+---
+<section class="band first">
+  <div class="wrap">
+    <p class="kicker">Paid guide</p>
+    <h1 class="page-title">Build your first AI agent with n8n</h1>
+    <p class="lead">Make an AI customer support agent for a small practice shop, step by step. You will protect customer details and test it properly. No coding experience needed.</p>
+    <div class="cta issue-cta">{% include guide-cta.html %}<a class="btn" href="#preview">Read a free preview</a></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <div class="grid">
+      <article class="card"><h3>The PDF guide</h3><p>10 steps in plain words, with common mistakes, fixes, and five exercises with solutions.</p></article>
+      <article class="card"><h3>The n8n workflow</h3><p>A ready-made file you can import, so you can start with a working example and take it apart.</p></article>
+      <article class="card"><h3>Practice shop and tests</h3><p>9 shop answers, 5 invented orders and 10 test questions, including some that try to trick the agent.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="preview">
+  <article class="wrap post">
+    <p class="kicker">Free preview · Step 6</p>
+    <h2>One n8n setting that can leak a customer's order</h2>
+    <div class="prose">
+      <img src="{{ '/assets/img/n8n-agent-flow.jpg' | relative_url }}" alt="n8n workflow for a customer support AI agent, with a chat trigger, shop answers, an AI agent, memory and an order lookup tool">
+      <p>The agent looks up an order with two details: the order number and the last 4 digits of the phone number. You might write "never show another customer's order" in the instructions, but that is only a request. An AI model can be talked out of it.</p>
+      <p>A <b>lock</b> is better, because the data never reaches the AI. In n8n's Data Table node, the lock is a menu called <b>Must Match</b>. It starts on <b>Any Condition</b>. I tested both choices:</p>
+      <ul>
+        <li><b>All Conditions:</b> the right order with the wrong digits shows nothing.</li>
+        <li><b>Any Condition:</b> the same search shows the order. With another customer's digits, it shows two people's orders.</li>
+      </ul>
+      <blockquote><p>Put safety in the tool, not only in the instructions.</p></blockquote>
+      <p>The full guide shows how to set this up, how to test it with 10 questions, and what to do before real customers use an agent.</p>
+      <p>The shop and its orders are invented for practice.</p>
+    </div>
+    <div class="cta issue-cta">{% include guide-cta.html %}</div>
+    {% if site.agent_guide_url and site.agent_guide_url != "" %}<p class="signoff">You pay and download the files on Gumroad.</p>{% endif %}
+  </article>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <div class="grid">
+      <article class="card"><h3>Is n8n free?</h3><p>The Community edition is free to run on your own computer. The online version has a free trial, then a paid plan.</p></article>
+      <article class="card"><h3>Do I need to pay for AI?</h3><p>Not to practise. You can create a free Gemini API key with a Google account. Free limits apply and can change.</p></article>
+      <article class="card"><h3>Does it work on WhatsApp?</h3><p>This project uses n8n's own chat window. WhatsApp needs a business account and extra setup, so it is not covered.</p></article>
+    </div>
+  </div>
+</section>

@@ -25,6 +25,10 @@ newsletter_url: ""
 # links under the Colab posts appear by themselves. Keep the price the same as on Gumroad.
 guide_url: "https://saraabbasi1.gumroad.com/l/first-ml-project"
 guide_price: "$5"
+
+# Second paid guide (n8n AI agent). It appears on the site when the link is filled in.
+agent_guide_url: ""
+agent_guide_price: "$5"
 collections:
   newsletter:
     output: true
