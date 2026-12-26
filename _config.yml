@@ -20,6 +20,11 @@ email: ""
 # Newsletter: when your sign-up page is ready (for example on beehiiv), paste its
 # link between the quotes. A "Subscribe" button then appears across the site.
 newsletter_url: ""
+
+# Paid guide: paste your Gumroad product link between the quotes. The Pay button and the
+# links under the Colab posts appear by themselves. Keep the price the same as on Gumroad.
+guide_url: "https://saraabbasi1.gumroad.com/l/first-ml-project"
+guide_price: "$5"
 collections:
   newsletter:
     output: true

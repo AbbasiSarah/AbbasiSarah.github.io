@@ -36,6 +36,13 @@ summary: "Plus: three short topics from this issue."
 
 When you have a sign-up page, paste its link in `_config.yml` after `newsletter_url:` and a **Subscribe free** button appears.
 
+## Turn on the Pay button for the guide
+1. Copy the product link from Gumroad.
+2. In `_config.yml`, paste it after `guide_url:` and check that `guide_price:` matches Gumroad.
+3. Click **Commit changes**. The button appears on `/guide/`, with a link under each Learn ML post.
+
+Never upload the guide files here. This repository is public, so anyone could read them for free.
+
 ## Add an Instagram Reel
 1. On Instagram, open the reel → **...** → **Copy link**.
 2. Open `_data/reels.yml`, click the pencil (Edit), and add a new line at the top of the list:

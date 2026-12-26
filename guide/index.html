@@ -1,0 +1,43 @@
+---
+layout: default
+title: Build your first complete ML project
+summary: "A step-by-step guide by Sara Abbasi: clean a messy file, train and honestly test a model in free Google Colab, and turn it into a portfolio project."
+---
+<section class="band first">
+  <div class="wrap">
+    <p class="kicker">Paid guide</p>
+    <h1 class="page-title">Build your first complete ML project</h1>
+    <p class="lead">Go from a messy file to a tested model you can explain and show. You work in free Google Colab, so there is nothing to install.</p>
+    <div class="cta issue-cta">{% include guide-cta.html %}<a class="btn" href="#preview">Read a free preview</a></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <div class="grid">
+      <article class="card"><h3>The PDF guide</h3><p>12 steps in plain words, with common mistakes, error fixes and a checklist.</p></article>
+      <article class="card"><h3>The project notebook</h3><p>Working code from loading the data to saving your model, plus five exercises.</p></article>
+      <article class="card"><h3>Solutions and data</h3><p>A second notebook with every exercise solved, and the messy practice file.</p></article>
+    </div>
+    <p class="lead">It is for you if you know basic Python and have trained one simple model. New to this? Start with my <a href="{{ '/blog/first-ml-model-google-colab/' | relative_url }}">free first model exercise</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="preview">
+  <article class="wrap post">
+    <p class="kicker">Free preview · Step 9</p>
+    <h2>The 96% trap</h2>
+    <div class="prose">
+      <p>In this project you predict which students may need support before the final exam. An honest model is right about <b>80%</b> of the time.</p>
+      <img src="{{ '/assets/img/guide-explore-chart.png' | relative_url }}" alt="Three charts comparing quiz marks, attendance and study hours for students who passed and students who needed support">
+      <p>Then you add one more column, <code>resit_form</code>, and accuracy jumps to <b>96%</b>. It feels like a win.</p>
+      <p>But students fill in a resit form <b>after</b> they fail. On the day you need the prediction, that column is empty. This is called <b>data leakage</b>: the answer has slipped into the question.</p>
+      <blockquote><p>Ask this about every column: would I really have this value at the moment I need the prediction?</p></blockquote>
+      <p>The full guide shows how to test for this, how to choose when your model should raise an alert, and how to explain both decisions in an interview.</p>
+      <p>The student data is invented for practice. It does not describe real people.</p>
+    </div>
+    <div class="cta issue-cta">{% include guide-cta.html %}</div>
+    {% if site.guide_url and site.guide_url != "" %}<p class="signoff">You pay and download the files on Gumroad.</p>{% endif %}
+  </article>
+</section>

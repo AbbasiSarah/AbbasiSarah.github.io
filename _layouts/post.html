@@ -9,5 +9,6 @@ layout: default
   <div class="prose">
     {{ content }}
   </div>
+  {% if page.topic == "Learn ML" and site.guide_url and site.guide_url != "" %}<p class="signoff"><b>Ready for a full project?</b> <a href="{{ '/guide/' | relative_url }}">Build your first complete ML project</a>, my paid step-by-step guide.</p>{% endif %}
   <p class="signoff">Written by {{ site.author }} · <a href="{{ site.instagram }}">Follow SheCodesAI on Instagram</a></p>
 </article>
