@@ -568,5 +568,5 @@ a.short:hover .short-title { text-decoration: underline; }
 .ai-finder button { cursor:pointer; }
 .ai-result h2 { margin:.1em 0 .3em; }
 .ai-card { scroll-margin-top:110px; align-content:start; }
-.ai-card small { font-size:.7em; color:var(--muted); }
+.ai-tool { color:var(--teal); }
 @media (max-width:760px) { .ai-finder { grid-template-columns:minmax(0,1fr); gap:8px; } }

@@ -1,14 +1,15 @@
 ---
 layout: default
 title: Which free AI tool should I use?
-seo_title: "Best free AI tool for every task, with ready prompts (2026)"
-summary: "Find the best free AI tool for studying, presentations, CVs, research, images, video, coding and automation. Pick a task and copy a ready prompt."
+seo_title: "Best free AI tools for students, with prompts to copy (2026)"
+image: /assets/img/ai-tools.png
+summary: "Which AI is best for study, research, presentations, a CV, video or coding? Pick a task, get one free tool and copy a ready prompt."
 ---
 <section class="band first">
   <div class="wrap">
     <p class="kicker">Free tool</p>
     <h1 class="page-title">Which free AI tool should I use?</h1>
-    <p class="lead">Pick your task. You get one free tool to start with and a prompt you can copy.</p>
+    <p class="lead">Which AI is best for studying, research, presentations or your CV? Pick your task. You get one free tool to start with and a prompt you can copy.</p>
     <div class="ai-finder" id="ai-finder" hidden>
       <div class="ai-fields">
         <label for="ai-task">What do you want to do?</label>
@@ -33,14 +34,15 @@ summary: "Find the best free AI tool for studying, presentations, CVs, research,
 
 <section class="band alt">
   <div class="wrap">
-    <h2>Best free AI tools by task</h2>
+    <h2>Best free AI tools for students, by task</h2>
     <p class="lead">These are my picks, not adverts, and nobody paid to be here. I checked the free plans on 26 December 2026. They can change, so look at the tool's own page too.</p>
     <div class="grid">{% for t in site.data.ai_tools %}
       <article class="card ai-card" id="{{ t.id }}" data-hint="{{ t.hint | escape }}">
-        <p class="kicker">{{ t.task }}</p>
-        <h3>{{ t.tool }}{% if t.aka %} <small>({{ t.aka }})</small>{% endif %}</h3>
+        <h3>{{ t.heading }}</h3>
+        <p><b class="ai-tool">{{ t.tool }}{% if t.aka %} ({{ t.aka }}){% endif %}</b></p>
         <p class="ai-why">{{ t.why }}</p>
         <p class="ai-free">{{ t.free }}</p>
+        <p><b>Tip:</b> {{ t.tip }}</p>
         <details><summary>See the prompt</summary><p class="ai-prompt">{{ t.prompt }}</p></details>
         <a href="{{ t.url }}" target="_blank" rel="noopener">Open {{ t.tool }}</a>
       </article>{% endfor %}
@@ -49,6 +51,17 @@ summary: "Find the best free AI tool for studying, presentations, CVs, research,
 </section>
 
 <section class="band">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <div class="grid">
+      <article class="card"><h3>Which free AI is best for students?</h3><p>Start with Gemini Notebook if you already have notes or PDFs, because it works from them. Use Claude or Gemini for general questions, writing and planning.</p></article>
+      <article class="card"><h3>Are these AI tools really free?</h3><p>Each one has a free plan or free version, but most have limits. When you reach a limit, you can wait for it to reset or try another tool.</p></article>
+      <article class="card"><h3>What makes a good AI prompt?</h3><p>Say what you want, who it is for, how long it should be and what to avoid. Then ask the AI to question you before it starts.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
   <div class="wrap">
     <h2>Before you use the answer</h2>
     <div class="grid">

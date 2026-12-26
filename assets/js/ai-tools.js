@@ -5,7 +5,7 @@
   function text(card, sel) { return card.querySelector(sel).textContent.trim(); }
   function show() {
     var card = $(task.value);
-    $('ai-name').textContent = text(card, 'h3');
+    $('ai-name').textContent = text(card, '.ai-tool');
     $('ai-why').textContent = text(card, '.ai-why');
     $('ai-free').textContent = text(card, '.ai-free');
     $('ai-open').href = card.querySelector('a').href;
