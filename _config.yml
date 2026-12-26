@@ -32,6 +32,8 @@ collections:
 defaults:
   - scope: { path: "", type: "newsletter" }
     values: { layout: issue }
+  - scope: { path: "google287148b2d23be67f.html" }
+    values: { sitemap: false }
   - scope: { path: "arcade-app.html" }
     values: { sitemap: false }
 
